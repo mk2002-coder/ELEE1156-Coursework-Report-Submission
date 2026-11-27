@@ -1,0 +1,60 @@
+code from 1khz to 10khz
+library IEEE;
+use IEEE.STD_LOGIC_1164.ALL;
+use IEEE.NUMERIC_STD.ALL;
+
+entity waveLUT is
+    Port (
+        clk         : in STD_LOGIC;
+        freq_select : in INTEGER range 10 to 10000;
+        wave_out    : out INTEGER := 0
+    );
+end waveLUT;
+
+architecture Behavioral of waveLUT is
+
+    type wave_array is array (0 to 7) of INTEGER;
+
+    constant wave : wave_array :=
+        (0, 1, 2, 1, 0, -1, -2, -1);
+
+    constant CLOCK_FREQ : INTEGER := 50000000;
+    constant SAMPLES    : INTEGER := 8;
+
+    signal divider : INTEGER range 625 to 625000;
+
+begin
+
+    -- Calculate divider based on selected frequency
+    divider <= CLOCK_FREQ / (freq_select * SAMPLES);
+
+    process(clk)
+
+        variable i : INTEGER range 0 to 7 := 0;
+        variable count : INTEGER range 0 to 624999 := 0;
+
+    begin
+
+        if rising_edge(clk) then
+
+            if count >= divider - 1 then
+
+                count := 0;
+
+                wave_out <= wave(i);
+
+                if i = 7 then
+                    i := 0;
+                else
+                    i := i + 1;
+                end if;
+
+            else
+                count := count + 1;
+            end if;
+
+        end if;
+
+    end process;
+
+end Behavioral;

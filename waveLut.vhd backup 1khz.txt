@@ -1,0 +1,61 @@
+waveLut.vhd backup 1khz
+
+library IEEE;
+use IEEE.STD_LOGIC_1164.ALL;
+use IEEE.NUMERIC_STD.ALL;
+
+entity waveLUT is
+    Port (
+        clk      : in STD_LOGIC;
+        wave_out : out INTEGER := 0
+    );
+end waveLUT;
+
+architecture Behavioral of waveLUT is
+
+    type wave_array is array (0 to 7) of INTEGER;
+
+    constant wave : wave_array :=
+        (0, 1, 2, 1, 0, -1, -2, -1);
+
+    -- Frequency control for 1 kHz
+    constant CLOCK_FREQ : INTEGER := 50000000;
+    constant WAVE_FREQ  : INTEGER := 1000;
+    constant SAMPLES    : INTEGER := 8;
+
+    constant DIVIDER : INTEGER :=
+        CLOCK_FREQ / (WAVE_FREQ * SAMPLES);
+
+begin
+
+    process(clk)
+
+        variable i : INTEGER range 0 to 7 := 0;
+
+        variable count : INTEGER range 0 to DIVIDER-1 := 0;
+
+    begin
+
+        if rising_edge(clk) then
+
+            if count = DIVIDER-1 then
+
+                count := 0;
+
+                wave_out <= wave(i);
+
+                if i = 7 then
+                    i := 0;
+                else
+                    i := i + 1;
+                end if;
+
+            else
+                count := count + 1;
+            end if;
+
+        end if;
+
+    end process;
+
+end Behavioral;

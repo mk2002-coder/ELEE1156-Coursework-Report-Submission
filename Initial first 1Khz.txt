@@ -1,0 +1,41 @@
+Initial first 1Khz
+library IEEE;
+use IEEE.STD_LOGIC_1164.ALL;
+use IEEE.NUMERIC_STD.ALL;
+
+entity waveLUT_tb is
+end waveLUT_tb;
+
+architecture Behavioral of waveLUT_tb is
+
+    signal clk      : STD_LOGIC := '0';
+    signal wave_out : INTEGER;
+
+    component waveLUT
+        Port (
+            clk      : in STD_LOGIC;
+            wave_out : out INTEGER
+        );
+    end component;
+
+begin
+
+    -- Connect the waveform generator
+    dut: waveLUT port map (
+        clk => clk,
+        wave_out => wave_out
+    );
+
+    -- Generate continuous 50 MHz clock
+    clk_process : process
+    begin
+        clk <= '0';
+        wait for 10 ns;
+
+        clk <= '1';
+        wait for 10 ns;
+    end process;
+
+end Behavioral;
+
+

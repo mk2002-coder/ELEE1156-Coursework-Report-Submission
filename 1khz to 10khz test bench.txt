@@ -1,0 +1,65 @@
+1khz to 10khz test bench
+
+library IEEE;
+use IEEE.STD_LOGIC_1164.ALL;
+use IEEE.NUMERIC_STD.ALL;
+
+entity waveLUT_tb is
+end waveLUT_tb;
+
+architecture Behavioral of waveLUT_tb is
+
+    signal clk : STD_LOGIC := '0';
+
+    signal freq_select : INTEGER range 10 to 10000 := 1000;
+
+    signal wave_out : INTEGER;
+
+    component waveLUT
+        Port (
+            clk         : in STD_LOGIC;
+            freq_select : in INTEGER range 10 to 10000;
+            wave_out    : out INTEGER
+        );
+    end component;
+
+begin
+
+    -- Connect the device under test
+    dut: waveLUT port map (
+        clk         => clk,
+        freq_select => freq_select,
+        wave_out    => wave_out
+    );
+
+    -- Generate 50 MHz clock
+    clk_process : process
+    begin
+        clk <= '0';
+        wait for 10 ns;
+
+        clk <= '1';
+        wait for 10 ns;
+    end process;
+
+    -- Test different frequencies
+    stimulus_process : process
+    begin
+
+        -- Test 1 kHz
+        freq_select <= 1000;
+        wait for 3 ms;
+
+        -- Test 5 kHz
+        freq_select <= 5000;
+        wait for 3 ms;
+
+        -- Test 10 kHz
+        freq_select <= 10000;
+        wait for 3 ms;
+
+        wait;
+
+    end process;
+
+end Behavioral;
