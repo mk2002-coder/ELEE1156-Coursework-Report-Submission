@@ -1,0 +1,21 @@
+Quartus Prime Archive log --	D:/Function_Generator.qarlog
+
+Archive:	D:/Function_Generator.qar
+Date:		Fri Nov 27 09:14:05 2026
+Quartus Prime		25.1std.0 Build 1129 10/21/2025 SC Lite Edition
+
+	=========== Files Selected: ===========
+C:/Users/vamps/AppData/Local/quartus/Function_Generator.qpf
+C:/Users/vamps/AppData/Local/quartus/function_generator_top.qsf
+C:/Users/vamps/Documents/Modelsim/function_generator.vhd
+C:/Users/vamps/Documents/Modelsim/function_generator_top.vhd
+C:/Users/vamps/Documents/Modelsim/pwm_generator.vhd
+C:/Users/vamps/Documents/Modelsim/seven_segment.vhd
+C:/Users/vamps/Documents/Modelsim/waveLUT.vhd
+C:/Users/vamps/Downloads/function_generator_top.sdc
+C:/Users/vamps/Downloads/pin_assignments.tcl
+c:/altera_lite/25.1std/quartus/bin64/assignment_defaults.qdf
+	======= Total: 10 files to archive =======
+
+	================ Status: ===============
+All files archived successfully.
