@@ -1,0 +1,79 @@
+library IEEE;
+use IEEE.STD_LOGIC_1164.ALL;
+use IEEE.NUMERIC_STD.ALL;
+
+entity function_generator_tb is
+end function_generator_tb;
+
+architecture Behavioral of function_generator_tb is
+
+    signal clk : STD_LOGIC := '0';
+
+    signal freq_select : INTEGER range 10 to 10000
+                         := 1000;
+
+    signal duty_cycle : INTEGER range 0 to 100
+                        := 50;
+
+    signal wave_select : STD_LOGIC := '0';
+
+    signal wave_out : STD_LOGIC_VECTOR(7 downto 0);
+
+    signal wave_value : INTEGER range 0 to 255;
+
+begin
+
+    -- Connect complete function generator
+    dut: entity work.function_generator
+        port map (
+            clk         => clk,
+            freq_select => freq_select,
+            duty_cycle  => duty_cycle,
+            wave_select => wave_select,
+            wave_out    => wave_out
+        );
+
+    -- Convert output for waveform viewing
+    wave_value <= TO_INTEGER(UNSIGNED(wave_out));
+
+    -- Generate 50 MHz clock
+    clk_process : process
+    begin
+        clk <= '0';
+        wait for 10 ns;
+
+        clk <= '1';
+        wait for 10 ns;
+    end process;
+
+    -- Test waveform selection
+    stimulus_process : process
+    begin
+
+        -- Test sine waveform at 1 kHz
+        wave_select <= '0';
+        freq_select <= 1000;
+        wait for 3 ms;
+
+        -- Test PWM at 25% duty cycle
+        wave_select <= '1';
+        duty_cycle <= 25;
+        wait for 3 ms;
+
+        -- Test PWM at 50% duty cycle
+        duty_cycle <= 50;
+        wait for 3 ms;
+
+        -- Test PWM at 75% duty cycle
+        duty_cycle <= 75;
+        wait for 3 ms;
+
+        -- Return to sine waveform
+        wave_select <= '0';
+        wait for 3 ms;
+
+        wait;
+
+    end process;
+
+end Behavioral;

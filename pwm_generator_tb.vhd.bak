@@ -1,0 +1,68 @@
+library IEEE;
+use IEEE.STD_LOGIC_1164.ALL;
+use IEEE.NUMERIC_STD.ALL;
+
+entity pwm_generator_tb is
+end pwm_generator_tb;
+
+architecture Behavioral of pwm_generator_tb is
+
+    signal clk : STD_LOGIC := '0';
+
+    signal freq_select : INTEGER range 10 to 10000
+                         := 1000;
+
+    signal duty_cycle : INTEGER range 0 to 100
+                        := 25;
+
+    signal wave_out : STD_LOGIC_VECTOR(7 downto 0);
+
+    signal wave_value : INTEGER range 0 to 255;
+
+begin
+
+    -- Connect PWM generator
+    dut: entity work.pwm_generator
+        port map (
+            clk         => clk,
+            freq_select => freq_select,
+            duty_cycle  => duty_cycle,
+            wave_out    => wave_out
+        );
+
+    -- Convert output to integer
+    wave_value <= TO_INTEGER(UNSIGNED(wave_out));
+
+    -- Generate 50 MHz clock
+    clk_process : process
+    begin
+        clk <= '0';
+        wait for 10 ns;
+
+        clk <= '1';
+        wait for 10 ns;
+    end process;
+
+    -- Test different duty cycles
+    stimulus_process : process
+    begin
+
+        freq_select <= 1000;
+
+        -- Test 25% duty cycle
+        duty_cycle <= 25;
+        wait for 3 ms;
+
+        -- Test 50% duty cycle
+        duty_cycle <= 50;
+        wait for 3 ms;
+
+        -- Test 75% duty cycle
+        duty_cycle <= 75;
+        wait for 3 ms;
+
+        wait;
+
+    end process;
+
+end Behavioral;

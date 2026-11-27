@@ -1,0 +1,41 @@
+# Compile of button_debounce.vhd was successful.
+# Compile of button_debounce_tb.vhd was successful.
+vsim work.button_debounce_tb
+# vsim work.button_debounce_tb 
+# Start time: 04:41:53 on Nov 27,2026
+# Loading std.standard
+# Loading std.textio(body)
+# Loading ieee.std_logic_1164(body)
+# Loading ieee.numeric_std(body)
+# Loading work.button_debounce_tb(behavioral)
+# Loading work.button_debounce(behavioral)
+add wave *
+run 45 ms
+wave zoom full
+# {0 ps} {47250 us}
+quit -sim
+# End time: 04:44:49 on Nov 27,2026, Elapsed time: 0:02:56
+# Errors: 0, Warnings: 5
+# Compile of waveLUT_tb.vhd was successful.
+vsim work.waveLUT_tb
+# vsim work.waveLUT_tb 
+# Start time: 04:45:48 on Nov 27,2026
+# Loading std.standard
+# Loading std.textio(body)
+# Loading ieee.std_logic_1164(body)
+# Loading ieee.numeric_std(body)
+# Loading ieee.math_real(body)
+# Loading work.wavelut_tb(behavioral)
+# Loading work.wavelut(behavioral)
+add wave *
+run 303300 us
+wave zoom full
+# {0 ps} {318465 us}
+wave zoom range 0ms 300ms
+# {0 ps} {300 ms}
+wave zoom range 300ms 303ms
+# {300 ms} {303 ms}
+wave zoom range 303ms 303.3ms
+# {303 ms} {303300 us}
+# End time: 04:50:29 on Nov 27,2026, Elapsed time: 0:04:41
+# Errors: 0, Warnings: 2
